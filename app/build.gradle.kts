@@ -11,8 +11,8 @@ android {
         applicationId = "com.tradebridge.app"
         minSdk = 23
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     compileOptions {
@@ -22,5 +22,13 @@ android {
 
     kotlinOptions {
         jvmTarget = "17"
+    }
+
+    buildTypes {
+        getByName("release") {
+            // Signed with the standard debug key for direct testing/sideloading.
+            // A private release key is required before publishing to Google Play.
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
 }
