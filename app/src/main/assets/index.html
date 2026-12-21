@@ -41,6 +41,19 @@ footer button{background:none;border:0;color:#63748b;font-size:11px;font-weight:
   <button onclick="showSection('request')"><span>📝</span><b data-en="Request quote" data-ar="طلب عرض سعر">Request quote</b></button>
  </div>
  <div class="banner"><strong data-en="Your bridge to global business" data-ar="جسرك نحو التجارة العالمية">Your bridge to global business</strong><p data-en="Discover business opportunities, showcase products and start conversations with potential partners." data-ar="اكتشف فرص الأعمال، واعرض منتجاتك، وابدأ التواصل مع شركائك المحتملين.">Discover business opportunities, showcase products and start conversations with potential partners.</p></div>
+ <section id="publish" class="panel">
+  <h2 data-en="Publish a product" data-ar="أضف منتجاً للبيع">Publish a product</h2>
+  <p class="muted" data-en="Create a listing on this device and share it with buyers." data-ar="أنشئ إعلاناً على هذا الجهاز وشاركه مع المشترين.">Create a listing on this device and share it with buyers.</p>
+  <input class="field" id="newName" placeholder="Product name" data-placeholder-en="Product name" data-placeholder-ar="اسم المنتج">
+  <input class="field" id="newCategory" placeholder="Category" data-placeholder-en="Category" data-placeholder-ar="القسم">
+  <input class="field" id="newPrice" type="number" min="0" step="0.01" placeholder="Price" data-placeholder-en="Price" data-placeholder-ar="السعر">
+  <input class="field" id="newCurrency" placeholder="Currency (e.g. USD)" value="USD">
+  <input class="field" id="newCountry" placeholder="Country" data-placeholder-en="Country" data-placeholder-ar="الدولة">
+  <textarea class="field" id="newDetails" rows="3" placeholder="Product details" data-placeholder-en="Product details" data-placeholder-ar="تفاصيل المنتج"></textarea>
+  <button class="btn" onclick="publishProduct()" data-en="Publish listing" data-ar="نشر الإعلان">Publish listing</button>
+  <p class="note" data-en="Preview only: listings are saved on this phone, not shared online yet." data-ar="نسخة تجريبية: تُحفظ الإعلانات على هذا الهاتف ولا تُنشر عبر الإنترنت بعد.">Preview only: listings are saved on this phone, not shared online yet.</p>
+ </section>
+ <section id="myListings" class="panel"><h2 data-en="Community listings" data-ar="إعلانات المنتجات">Community listings</h2><div id="listingGrid" class="grid"></div><p id="emptyListings" class="note" data-en="No listings yet. Add the first one above." data-ar="لا توجد إعلانات بعد. أضف أول منتج.">No listings yet. Add the first one above.</p></section>
  <section id="products">
   <div class="section-head"><h2 data-en="Featured categories" data-ar="أقسام مميزة">Featured categories</h2><span class="muted" data-en="Explore" data-ar="استكشف">Explore</span></div>
   <div class="grid" id="productGrid">
@@ -58,9 +71,36 @@ footer button{background:none;border:0;color:#63748b;font-size:11px;font-weight:
 <footer><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span><b data-en="Home" data-ar="الرئيسية">Home</b></button><button onclick="showSection('products')"><span>▦</span><b data-en="Products" data-ar="المنتجات">Products</b></button><button onclick="showSection('suppliers')"><span>🏭</span><b data-en="Suppliers" data-ar="الموردون">Suppliers</b></button><button onclick="showSection('register')"><span>♙</span><b data-en="Account" data-ar="الحساب">Account</b></button></footer>
 <script>
 let lang='en';
+document.addEventListener('DOMContentLoaded',renderListings);
 function toggleLang(){lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.querySelectorAll('[data-placeholder-en]').forEach(e=>e.placeholder=e.dataset['placeholder'+(lang==='en'?'En':'Ar')]);document.getElementById('langBtn').textContent=lang==='en'?'العربية':'English'}
+
+const LIST_KEY='tradeBridgeListingsV1';
+function getListings(){try{return JSON.parse(localStorage.getItem(LIST_KEY)||'[]')}catch(e){return []}}
+function publishProduct(){
+ const name=document.getElementById('newName').value.trim(),category=document.getElementById('newCategory').value.trim(),price=document.getElementById('newPrice').value.trim(),currency=document.getElementById('newCurrency').value.trim()||'USD',country=document.getElementById('newCountry').value.trim(),details=document.getElementById('newDetails').value.trim();
+ if(!name||!category||!country){alert(lang==='ar'?'يرجى إدخال اسم المنتج والقسم والدولة':'Please enter product name, category and country');return}
+ const item={id:Date.now(),name,category,price,currency,country,details};
+ const items=getListings();items.unshift(item);localStorage.setItem(LIST_KEY,JSON.stringify(items));
+ ['newName','newCategory','newPrice','newCountry','newDetails'].forEach(id=>document.getElementById(id).value='');renderListings();showSection('myListings');
+}
+function renderListings(){
+ const grid=document.getElementById('listingGrid');if(!grid)return;const items=getListings();grid.innerHTML='';
+ document.getElementById('emptyListings').style.display=items.length?'none':'block';
+ items.forEach(item=>{
+  const card=document.createElement('article');card.className='card';card.dataset.search=(item.name+' '+item.category+' '+item.country).toLowerCase();
+  const icon=document.createElement('div');icon.className='product-icon';icon.textContent='📦';
+  const h=document.createElement('h3');h.textContent=item.name;
+  const p=document.createElement('p');p.textContent=item.category+' · '+item.country;
+  const price=document.createElement('p');price.textContent=item.price?(item.price+' '+item.currency):'';
+  const detail=document.createElement('p');detail.textContent=item.details;
+  const btn=document.createElement('button');btn.className='btn';btn.textContent=lang==='ar'?'استفسر عبر واتساب':'Ask on WhatsApp';
+  btn.onclick=()=>{const msg='TRADE BRIDGE product enquiry\n'+item.name+'\n'+item.category+'\n'+item.country;window.location.href='https://wa.me/21620368240?text='+encodeURIComponent(msg)};
+  card.append(icon,h,p,price,detail,btn);grid.appendChild(card);
+ });
+}
+
 function showSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
-function searchProducts(){const q=document.getElementById('searchInput').value.toLowerCase().trim();document.querySelectorAll('#productGrid .card').forEach(c=>c.style.display=(!q||c.innerText.toLowerCase().includes(q)||c.dataset.search.includes(q))?'block':'none');showSection('products')}
+function searchProducts(){const q=document.getElementById('searchInput').value.toLowerCase().trim();document.querySelectorAll('#productGrid .card,#listingGrid .card').forEach(c=>c.style.display=(!q||c.innerText.toLowerCase().includes(q)||c.dataset.search.includes(q))?'block':'none');showSection('products')}
 function sendQuote(){const p=document.getElementById('rqProduct').value.trim(),q=document.getElementById('rqQty').value.trim(),c=document.getElementById('rqCountry').value.trim();if(!p){alert(lang==='ar'?'اكتب اسم المنتج أو الخدمة أولاً':'Please enter a product or service first');return}const msg=(lang==='ar'?'طلب عرض سعر من TRADE BRIDGE\nالمنتج: ':'TRADE BRIDGE quotation request\nProduct: ')+p+'\nQuantity: '+q+'\nDestination: '+c;window.location.href='https://wa.me/21620368240?text='+encodeURIComponent(msg)}
 function contactUs(){window.location.href='https://wa.me/21620368240?text='+encodeURIComponent('Hello TRADE BRIDGE, I would like to register on the marketplace.')}
 </script>
