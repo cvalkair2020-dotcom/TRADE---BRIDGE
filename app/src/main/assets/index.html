@@ -6,7 +6,7 @@
 <title>TRADE BRIDGE</title>
 <style>
 :root{--navy:#0a3069;--blue:#1264c8;--sky:#eaf3ff;--ink:#14243b;--muted:#68778d;--line:#e3eaf3}
-html{scroll-behavior:smooth}section{scroll-margin-top:18px}button{cursor:pointer;touch-action:manipulation}*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font-family:Arial, sans-serif}
+html{scroll-behavior:smooth}section{scroll-margin-top:18px}button{cursor:pointer;touch-action:manipulation}.screen-hidden{display:none!important}#screenNav{display:none;align-items:center;gap:12px;margin:0 0 14px}#screenNav.visible{display:flex}#screenNav button{border:0;background:#eaf3ff;color:#0a3069;border-radius:10px;padding:10px 14px;font-weight:bold}#screenTitle{font-size:18px;font-weight:800;color:#0a3069}*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font-family:Arial, sans-serif}
 header{background:linear-gradient(135deg,#08285b,#1264c8);color:#fff;padding:18px 18px 24px;border-radius:0 0 24px 24px}
 .top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;letter-spacing:.4px}
 .logo{width:42px;height:42px;border:1px solid #ffffff75;border-radius:13px;display:grid;place-items:center;font-size:24px;background:#ffffff18}
@@ -34,11 +34,13 @@ footer button{background:none;border:0;color:#63748b;font-size:11px;font-weight:
  <div class="search"><input id="searchInput" placeholder="Search products or suppliers" data-placeholder-en="Search products or suppliers" data-placeholder-ar="ابحث عن منتجات أو موردين"><button onclick="searchProducts()" data-en="Search" data-ar="بحث">Search</button></div>
 </header>
 <main>
+ <div id="screenNav"><button onclick="showSection('home')" data-en="← Home" data-ar="← الرئيسية">← Home</button><span id="screenTitle"></span></div>
  <div class="section-head"><h2 data-en="Explore TRADE BRIDGE" data-ar="اكتشف TRADE BRIDGE">Explore TRADE BRIDGE</h2><span class="muted" data-en="Global trade" data-ar="تجارة عالمية">Global trade</span></div>
  <div class="quick">
   <button onclick="showSection('products')"><span>📦</span><b data-en="Products" data-ar="المنتجات">Products</b></button>
   <button onclick="showSection('suppliers')"><span>🏭</span><b data-en="Suppliers" data-ar="الموردون">Suppliers</b></button>
   <button onclick="showSection('request')"><span>📝</span><b data-en="Request quote" data-ar="طلب عرض سعر">Request quote</b></button>
+  <button onclick="showSection('publish')"><span>➕</span><b data-en="Publish" data-ar="أضف منتجاً">Publish</b></button>
  </div>
  <div class="banner"><strong data-en="Your bridge to global business" data-ar="جسرك نحو التجارة العالمية">Your bridge to global business</strong><p data-en="Discover business opportunities, showcase products and start conversations with potential partners." data-ar="اكتشف فرص الأعمال، واعرض منتجاتك، وابدأ التواصل مع شركائك المحتملين.">Discover business opportunities, showcase products and start conversations with potential partners.</p></div>
  <section id="publish" class="panel">
@@ -69,7 +71,7 @@ footer button{background:none;border:0;color:#63748b;font-size:11px;font-weight:
  <p class="note" style="text-align:center">TRADE BRIDGE · Global Business Marketplace<br>WhatsApp: +216 20 368 240</p>
 </main>
 <div id="appToast" role="status" aria-live="polite"></div>
-<footer><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span><b data-en="Home" data-ar="الرئيسية">Home</b></button><button onclick="showSection('products')"><span>▦</span><b data-en="Products" data-ar="المنتجات">Products</b></button><button onclick="showSection('suppliers')"><span>🏭</span><b data-en="Suppliers" data-ar="الموردون">Suppliers</b></button><button onclick="showSection('register')"><span>♙</span><b data-en="Account" data-ar="الحساب">Account</b></button></footer>
+<footer><button onclick="showSection('home')"><span>⌂</span><b data-en="Home" data-ar="الرئيسية">Home</b></button><button onclick="showSection('products')"><span>▦</span><b data-en="Products" data-ar="المنتجات">Products</b></button><button onclick="showSection('suppliers')"><span>🏭</span><b data-en="Suppliers" data-ar="الموردون">Suppliers</b></button><button onclick="showSection('register')"><span>♙</span><b data-en="Account" data-ar="الحساب">Account</b></button></footer>
 <script>
 let lang='en';
 let selectedRole='buyer';
@@ -86,7 +88,7 @@ function publishProduct(){
  if(!name||!category||!country){alert(lang==='ar'?'يرجى إدخال اسم المنتج والقسم والدولة':'Please enter product name, category and country');return}
  const item={id:Date.now(),name,category,price,currency,country,details};
  const items=getListings();items.unshift(item);localStorage.setItem(LIST_KEY,JSON.stringify(items));
- ['newName','newCategory','newPrice','newCountry','newDetails'].forEach(id=>document.getElementById(id).value='');renderListings();showSection('myListings');
+ ['newName','newCategory','newPrice','newCountry','newDetails'].forEach(id=>document.getElementById(id).value='');renderListings();showSection('publish');
 }
 function renderListings(){
  const grid=document.getElementById('listingGrid');if(!grid)return;const items=getListings();grid.innerHTML='';
@@ -104,8 +106,8 @@ function renderListings(){
  });
 }
 
-function showSection(id){const target=document.getElementById(id);if(!target){showToast(lang==='ar'?'القسم غير متاح حالياً':'This section is not available yet');return}target.scrollIntoView({behavior:'smooth',block:'start'});target.animate([{outline:'2px solid #1264c8'},{outline:'2px solid transparent'}],{duration:900});showToast(lang==='ar'?'تم فتح القسم':'Section opened')}
-function searchProducts(){const q=document.getElementById('searchInput').value.toLowerCase().trim();let count=0;document.querySelectorAll('#productGrid .card,#listingGrid .card').forEach(c=>{const hay=(c.innerText+' '+(c.dataset.search||'')).toLowerCase();const match=!q||hay.includes(q);c.style.display=match?'block':'none';if(match)count++});showSection('products');showToast(lang==='ar'?'عدد النتائج: '+count:'Results: '+count)}
+function showSection(id){const main=document.querySelector("main");const items=Array.from(main.children).filter(el=>el.id!=="screenNav");const nav=document.getElementById("screenNav");const title=document.getElementById("screenTitle");const map={home:{show:[0,1,2,9],name:lang==="ar"?"الرئيسية":"Home"},products:{show:[4,5],name:lang==="ar"?"المنتجات":"Products"},suppliers:{show:[6],name:lang==="ar"?"الموردون":"Suppliers"},request:{show:[7],name:lang==="ar"?"طلب عرض سعر":"Request a quote"},register:{show:[8],name:lang==="ar"?"الحساب":"Account"},publish:{show:[3,4],name:lang==="ar"?"إضافة منتج":"Publish a product"}};const page=map[id];if(!page){showToast(lang==="ar"?"القسم غير متاح حالياً":"This section is not available yet");return}items.forEach((el,i)=>el.classList.toggle("screen-hidden",!page.show.includes(i)));const home=id==="home";nav.classList.toggle("visible",!home);title.textContent=page.name;window.scrollTo({top:0,behavior:"smooth"});if(!home)showToast(lang==="ar"?"تم فتح شاشة "+page.name:"Opened "+page.name)}
+function searchProducts(){const q=document.getElementById("searchInput").value.toLowerCase().trim();let count=0;document.querySelectorAll("#productGrid .card,#listingGrid .card").forEach(c=>{const hay=(c.innerText+" "+(c.dataset.search||"")).toLowerCase();const match=!q||hay.includes(q);c.style.display=match?"block":"none";if(match)count++});showSection("products");showToast(lang==="ar"?"عدد النتائج: "+count:"Results: "+count)}
 function sendQuote(){const p=document.getElementById('rqProduct').value.trim(),q=document.getElementById('rqQty').value.trim(),c=document.getElementById('rqCountry').value.trim();if(!p){alert(lang==='ar'?'اكتب اسم المنتج أو الخدمة أولاً':'Please enter a product or service first');return}const msg=(lang==='ar'?'طلب عرض سعر من TRADE BRIDGE\nالمنتج: ':'TRADE BRIDGE quotation request\nProduct: ')+p+'\nQuantity: '+q+'\nDestination: '+c;window.location.href='https://wa.me/21620368240?text='+encodeURIComponent(msg)}
 function contactUs(){window.location.href='https://wa.me/21620368240?text='+encodeURIComponent('Hello TRADE BRIDGE, I would like to register on the marketplace.')}
 </script>
