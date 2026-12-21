@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0a3069">
+<title>TRADE BRIDGE</title>
+<style>
+:root{--navy:#0a3069;--blue:#1264c8;--sky:#eaf3ff;--ink:#14243b;--muted:#68778d;--line:#e3eaf3}
+*{box-sizing:border-box}body{margin:0;background:#f5f8fc;color:var(--ink);font-family:Arial, sans-serif}
+header{background:linear-gradient(135deg,#08285b,#1264c8);color:#fff;padding:18px 18px 24px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:19px;letter-spacing:.4px}
+.logo{width:42px;height:42px;border:1px solid #ffffff75;border-radius:13px;display:grid;place-items:center;font-size:24px;background:#ffffff18}
+.lang{border:1px solid #ffffff80;background:#ffffff18;color:#fff;border-radius:20px;padding:8px 12px;font-weight:bold}
+h1{font-size:25px;line-height:1.2;margin:24px 0 8px}.sub{color:#dceaff;line-height:1.5;margin:0 0 18px}
+.search{display:flex;background:white;border-radius:13px;padding:5px;gap:5px}.search input{border:0;outline:0;min-width:0;flex:1;padding:12px;color:var(--ink);font-size:14px}.search button{border:0;border-radius:10px;background:var(--blue);color:white;padding:0 15px;font-weight:bold}
+main{padding:18px 16px 100px;max-width:760px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:center;margin:7px 0 13px}.section-head h2{font-size:18px;margin:0}.muted{font-size:12px;color:var(--muted)}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 23px}.quick button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 5px;color:var(--navy);font-weight:700;min-height:78px}.quick span{display:block;font-size:23px;margin-bottom:6px}
+.banner{background:#eaf3ff;border:1px solid #d4e6ff;padding:15px;border-radius:15px;margin:0 0 22px}.banner strong{display:block;color:var(--navy);margin-bottom:5px}.banner p{margin:0;color:#4e617a;font-size:13px;line-height:1.45}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;min-width:0}.product-icon{height:75px;border-radius:11px;background:linear-gradient(135deg,#edf5ff,#dceaff);display:grid;place-items:center;font-size:35px;margin-bottom:10px}.card h3{font-size:14px;margin:0 0 5px}.card p{font-size:12px;color:var(--muted);margin:0 0 10px}.tag{display:inline-block;background:#eef5ff;color:#1557a5;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:bold}
+.actions{display:flex;gap:8px;margin-top:11px}.btn{border:0;background:var(--blue);color:#fff;border-radius:10px;padding:10px 12px;font-weight:bold;font-size:12px}.btn.light{background:#edf4ff;color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;margin-top:20px}.panel h2{font-size:17px;margin:0 0 12px}.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;margin:5px 0 10px;font-size:14px;background:#fff}.role-row{display:flex;gap:8px}.role-row button{flex:1}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}
+footer button{background:none;border:0;color:#63748b;font-size:11px;font-weight:bold;padding:4px}footer span{display:block;font-size:19px;margin-bottom:3px}
+.note{font-size:11px;color:#75849a;line-height:1.5;margin-top:12px}
+[dir=rtl] body{text-align:right}[dir=rtl] .top,[dir=rtl] .section-head{flex-direction:row-reverse}[dir=rtl] .brand{letter-spacing:0}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}header{padding-left:max(22px,calc((100% - 720px)/2));padding-right:max(22px,calc((100% - 720px)/2))}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand"><div class="logo">🌐</div><div>TRADE BRIDGE</div></div><button class="lang" id="langBtn" onclick="toggleLang()">العربية</button></div>
+ <h1 data-en="Global Business Marketplace" data-ar="السوق العالمي للأعمال">Global Business Marketplace</h1>
+ <p class="sub" data-en="Connect with buyers, suppliers and manufacturers around the world." data-ar="تواصل مع المشترين والموردين والمصنّعين من جميع أنحاء العالم.">Connect with buyers, suppliers and manufacturers around the world.</p>
+ <div class="search"><input id="searchInput" placeholder="Search products or suppliers" data-placeholder-en="Search products or suppliers" data-placeholder-ar="ابحث عن منتجات أو موردين"><button onclick="searchProducts()" data-en="Search" data-ar="بحث">Search</button></div>
+</header>
+<main>
+ <div class="section-head"><h2 data-en="Explore TRADE BRIDGE" data-ar="اكتشف TRADE BRIDGE">Explore TRADE BRIDGE</h2><span class="muted" data-en="Global trade" data-ar="تجارة عالمية">Global trade</span></div>
+ <div class="quick">
+  <button onclick="showSection('products')"><span>📦</span><b data-en="Products" data-ar="المنتجات">Products</b></button>
+  <button onclick="showSection('suppliers')"><span>🏭</span><b data-en="Suppliers" data-ar="الموردون">Suppliers</b></button>
+  <button onclick="showSection('request')"><span>📝</span><b data-en="Request quote" data-ar="طلب عرض سعر">Request quote</b></button>
+ </div>
+ <div class="banner"><strong data-en="Your bridge to global business" data-ar="جسرك نحو التجارة العالمية">Your bridge to global business</strong><p data-en="Discover business opportunities, showcase products and start conversations with potential partners." data-ar="اكتشف فرص الأعمال، واعرض منتجاتك، وابدأ التواصل مع شركائك المحتملين.">Discover business opportunities, showcase products and start conversations with potential partners.</p></div>
+ <section id="products">
+  <div class="section-head"><h2 data-en="Featured categories" data-ar="أقسام مميزة">Featured categories</h2><span class="muted" data-en="Explore" data-ar="استكشف">Explore</span></div>
+  <div class="grid" id="productGrid">
+   <article class="card" data-search="agriculture food farming"><div class="product-icon">🌾</div><h3 data-en="Agriculture & Food" data-ar="الفلاحة والمواد الغذائية">Agriculture & Food</h3><p data-en="Crops, ingredients and food products" data-ar="محاصيل ومكونات ومنتجات غذائية">Crops, ingredients and food products</p><span class="tag" data-en="Category" data-ar="قسم">Category</span></article>
+   <article class="card" data-search="machinery equipment industrial"><div class="product-icon">⚙️</div><h3 data-en="Machinery & Equipment" data-ar="الآلات والمعدات">Machinery & Equipment</h3><p data-en="Industrial tools and equipment" data-ar="أدوات ومعدات صناعية">Industrial tools and equipment</p><span class="tag" data-en="Category" data-ar="قسم">Category</span></article>
+   <article class="card" data-search="construction building materials"><div class="product-icon">🏗️</div><h3 data-en="Construction" data-ar="مواد البناء">Construction</h3><p data-en="Building materials and supplies" data-ar="مواد ومستلزمات البناء">Building materials and supplies</p><span class="tag" data-en="Category" data-ar="قسم">Category</span></article>
+   <article class="card" data-search="electronics technology"><div class="product-icon">💡</div><h3 data-en="Electronics" data-ar="الإلكترونيات">Electronics</h3><p data-en="Components and technology products" data-ar="مكونات ومنتجات تكنولوجية">Components and technology products</p><span class="tag" data-en="Category" data-ar="قسم">Category</span></article>
+  </div>
+ </section>
+ <section id="suppliers" class="panel"><h2 data-en="For suppliers" data-ar="للموردين">For suppliers</h2><p class="muted" data-en="Prepare your company profile and present your products to international buyers." data-ar="جهّز ملف شركتك واعرض منتجاتك على المشترين الدوليين.">Prepare your company profile and present your products to international buyers.</p><button class="btn" onclick="showSection('register')" data-en="Create supplier profile" data-ar="إنشاء حساب مورد">Create supplier profile</button></section>
+ <section id="request" class="panel"><h2 data-en="Request a quotation" data-ar="اطلب عرض سعر">Request a quotation</h2><input class="field" id="rqProduct" placeholder="Product or service" data-placeholder-en="Product or service" data-placeholder-ar="المنتج أو الخدمة"><input class="field" id="rqQty" placeholder="Quantity" data-placeholder-en="Quantity" data-placeholder-ar="الكمية"><input class="field" id="rqCountry" placeholder="Destination country" data-placeholder-en="Destination country" data-placeholder-ar="بلد الوجهة"><button class="btn" onclick="sendQuote()" data-en="Send request by WhatsApp" data-ar="إرسال الطلب عبر واتساب">Send request by WhatsApp</button><p class="note" data-en="This first version prepares your request in WhatsApp. Online quote storage and supplier matching will be added with the secure backend." data-ar="هذه النسخة الأولى تجهّز طلبك عبر واتساب. سيتم إضافة حفظ الطلبات ومطابقة الموردين بعد ربط الخادم الآمن.">This first version prepares your request in WhatsApp. Online quote storage and supplier matching will be added with the secure backend.</p></section>
+ <section id="register" class="panel"><h2 data-en="Join the marketplace" data-ar="انضم إلى السوق">Join the marketplace</h2><div class="role-row"><button class="btn light" data-en="Buyer" data-ar="مشتري">Buyer</button><button class="btn light" data-en="Supplier" data-ar="مورد">Supplier</button></div><input class="field" placeholder="Company name" data-placeholder-en="Company name" data-placeholder-ar="اسم الشركة"><input class="field" placeholder="Email address" data-placeholder-en="Email address" data-placeholder-ar="البريد الإلكتروني"><button class="btn" onclick="contactUs()" data-en="Contact administration" data-ar="التواصل مع الإدارة">Contact administration</button><p class="note" data-en="Account creation and secure sign-in are not active yet. Contact administration to register during this preview." data-ar="إنشاء الحسابات وتسجيل الدخول الآمن غير مفعّلين بعد. تواصل مع الإدارة للتسجيل خلال هذه النسخة التجريبية.">Account creation and secure sign-in are not active yet. Contact administration to register during this preview.</p></section>
+ <p class="note" style="text-align:center">TRADE BRIDGE · Global Business Marketplace<br>WhatsApp: +216 20 368 240</p>
+</main>
+<footer><button onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>⌂</span><b data-en="Home" data-ar="الرئيسية">Home</b></button><button onclick="showSection('products')"><span>▦</span><b data-en="Products" data-ar="المنتجات">Products</b></button><button onclick="showSection('suppliers')"><span>🏭</span><b data-en="Suppliers" data-ar="الموردون">Suppliers</b></button><button onclick="showSection('register')"><span>♙</span><b data-en="Account" data-ar="الحساب">Account</b></button></footer>
+<script>
+let lang='en';
+function toggleLang(){lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset[lang]);document.querySelectorAll('[data-placeholder-en]').forEach(e=>e.placeholder=e.dataset['placeholder'+(lang==='en'?'En':'Ar')]);document.getElementById('langBtn').textContent=lang==='en'?'العربية':'English'}
+function showSection(id){document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'})}
+function searchProducts(){const q=document.getElementById('searchInput').value.toLowerCase().trim();document.querySelectorAll('#productGrid .card').forEach(c=>c.style.display=(!q||c.innerText.toLowerCase().includes(q)||c.dataset.search.includes(q))?'block':'none');showSection('products')}
+function sendQuote(){const p=document.getElementById('rqProduct').value.trim(),q=document.getElementById('rqQty').value.trim(),c=document.getElementById('rqCountry').value.trim();if(!p){alert(lang==='ar'?'اكتب اسم المنتج أو الخدمة أولاً':'Please enter a product or service first');return}const msg=(lang==='ar'?'طلب عرض سعر من TRADE BRIDGE\nالمنتج: ':'TRADE BRIDGE quotation request\nProduct: ')+p+'\nQuantity: '+q+'\nDestination: '+c;window.location.href='https://wa.me/21620368240?text='+encodeURIComponent(msg)}
+function contactUs(){window.location.href='https://wa.me/21620368240?text='+encodeURIComponent('Hello TRADE BRIDGE, I would like to register on the marketplace.')}
+</script>
+</body></html>
